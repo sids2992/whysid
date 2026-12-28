@@ -171,14 +171,17 @@ a:hover{text-decoration-color:currentColor}
 .share a{color:var(--mute);text-decoration-color:var(--line)}
 .id{margin-top:56px;font-size:var(--s);line-height:1.4;color:var(--mute)}
 .id a{text-decoration:none}.id a:hover{text-decoration:underline}
-.nav{font-size:var(--s);line-height:1.4;color:var(--mute);display:flex;gap:16px}
-.t .tt{color:var(--fg)}
-.foot{margin-top:56px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:var(--s);line-height:1.4}
-.foot .me{font-weight:600;font-variation-settings:"wght" 600;color:var(--fg);text-decoration:none}
-.foot .me .dot{color:var(--accent)}
+.t time{display:block;margin-bottom:6px}
+.t h1{font-size:1.4rem;line-height:1.25;color:var(--fg);margin:0}
+.top{margin-bottom:40px;font-size:var(--s);line-height:1.4}
+.me{font-weight:600;font-variation-settings:"wght" 600;color:var(--fg);text-decoration:none}
+.me .dot{color:var(--accent)}
+.next{margin-top:56px;line-height:1.4}
+.next span{display:block;margin-bottom:4px;font-size:var(--s);color:var(--mute)}
+.next a{font-size:.9em}
 a{-webkit-tap-highlight-color:transparent}
-a:active,.share a:active,.list a:active span{color:var(--accent);text-decoration-color:currentColor;transition:none}.foot .me:active{color:var(--fg)}
-@media(hover:hover){a:hover,.share a:hover,.list a:hover span{color:var(--accent);text-decoration-color:currentColor}.foot .me:hover{color:var(--fg)}.list a span{transition:color .15s,text-decoration-color .15s}}
+a:active,.share a:active,.list a:active span{color:var(--accent);text-decoration-color:currentColor;transition:none}.me:active{color:var(--fg)}
+@media(hover:hover){a:hover,.share a:hover,.list a:hover span{color:var(--accent);text-decoration-color:currentColor}.me:hover{color:var(--fg)}.list a span{transition:color .15s,text-decoration-color .15s}}
 h1{font-size:28px;line-height:1.2;font-weight:600;font-variation-settings:"wght" 600;margin-bottom:16px}
 h1 .dot{color:var(--accent);display:inline-block}
 h1.blink .dot{animation:blink 1.2s ease-in-out .6s 1,breathe 5s ease-in-out 2.4s 4}
@@ -198,8 +201,8 @@ h1.still .dot{animation:none}
 .list a:hover span{text-decoration-color:currentColor}
 .list a time{flex:none;width:6.6em;font-size:calc(var(--s) * .93);line-height:1.4;color:var(--mute);white-space:nowrap}
 @media(max-width:699px){.list{gap:20px}.list a{flex-direction:column;align-items:flex-start;gap:4px;padding:0;min-height:0}.list a time{width:auto;line-height:1.2}.list a span{line-height:1.3}}
-@media(min-width:700px){:root{--s:clamp(16px,.25vw + 13px,18px)}html{font-size:clamp(21px,.45vw + 15.5px,23px);line-height:1.65}body{max-width:calc(30.5em + 48px);padding:112px 24px 96px}h1{font-size:clamp(32px,1.2vw + 17px,40px)}.soc{gap:24px}.nav{gap:20px}.intro p+p+p{margin-top:4px}}
-@media print{:root{--bg:#fff;--fg:#000;--mute:#555;--line:#999}body{padding:0;max-width:none;animation:none}.share,.nav{display:none}.body a::after{content:" (" attr(href) ")";font-size:.8em;color:#555}.pic{max-width:60%}}
+@media(min-width:700px){:root{--s:clamp(16px,.25vw + 13px,18px)}html{font-size:clamp(21px,.45vw + 15.5px,23px);line-height:1.65}body{max-width:calc(30.5em + 48px);padding:112px 24px 96px}h1{font-size:clamp(32px,1.2vw + 17px,40px)}.soc{gap:24px}.intro p+p+p{margin-top:4px}}
+@media print{:root{--bg:#fff;--fg:#000;--mute:#555;--line:#999}body{padding:0;max-width:none;animation:none}.share,.next{display:none}.body a::after{content:" (" attr(href) ")";font-size:.8em;color:#555}.pic{max-width:60%}}
 """
 
 COPY_JS = """<span class="sr" aria-live="polite"></span>
@@ -251,22 +254,18 @@ def page(site, title, desc, url, image, body, feed=True):
 """
 
 
-def render_post(site, post, newer, older):
+def render_post(site, post, following):
     url = f"{site['domain']}/{post['slug']}/"
-    parts = []
+    parts = [f'<p class="top"><a class="me" href="/">{html.escape(site["name"])}<span class="dot">.</span></a></p>']
     if post["picture"]:
         parts.append(f'<img class="pic" src="/{post["slug"]}/picture.jpg" alt="{html.escape(post["alt"], quote=True)}" width="1200" height="900">')
-    parts.append(f'<p class="t"><span class="tt">{html.escape(post["title"])}</span> \u00b7 <time datetime="{post["date"]:%Y-%m-%d}">{post["date"]:%d %b %y}</time></p>')
+    parts.append(f'<div class="t"><time datetime="{post["date"]:%Y-%m-%d}">{post["date"]:%d %b %y}</time><h1>{html.escape(post["title"])}</h1></div>')
     paras = list(post["paras_html"])
     parts.append('<div class="body">' + "".join(f"<p>{p}</p>" for p in paras) + "</div>")
     share = "https://x.com/intent/post?text=" + quote(post["title"]) + "&url=" + quote(url, safe="") + "&via=sidvent"
     parts.append(f'<p class="share"><a href="{share}" target="_blank" rel="noopener">Share on X</a></p>')
-    nav = []
-    if older:
-        nav.append(f'<a href="/{older["slug"]}/">\u2190 Previous</a>')
-    if newer:
-        nav.append(f'<a href="/{newer["slug"]}/">Next \u2192</a>')
-    parts.append(f'<div class="foot"><a class="me" href="/">{html.escape(site["name"])}<span class="dot">.</span></a><span class="nav">' + "".join(nav) + "</span></div>")
+    if following:
+        parts.append(f'<p class="next"><span>Read next</span><a href="/{following["slug"]}/">{html.escape(following["title"])}</a></p>')
     desc = post["first"] or post["title"]
     return page(site, post["title"], desc, url, f"{site['domain']}/og/{post['slug']}.jpg", "\n".join(parts))
 
@@ -463,11 +462,11 @@ def main():
     card(site, None, OUT / "og" / "home.jpg")
 
     for i, p in enumerate(posts):
-        newer = posts[i - 1] if i > 0 else None
-        older = posts[i + 1] if i + 1 < len(posts) else None
+        # next older post; the oldest loops back to the newest
+        following = posts[(i + 1) % len(posts)] if len(posts) > 1 else None
         d = OUT / p["slug"]
         d.mkdir()
-        (d / "index.html").write_text(render_post(site, p, newer, older), encoding="utf-8")
+        (d / "index.html").write_text(render_post(site, p, following), encoding="utf-8")
         if p["picture"]:
             picture(p, d / "picture.jpg")
         card(site, p, OUT / "og" / f"{p['slug']}.jpg")
