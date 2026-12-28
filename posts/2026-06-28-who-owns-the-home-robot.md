@@ -1,6 +1,6 @@
 ---
 title: Who owns the home robot?
-date: 2026-10-30
+date: 2026-06-28
 ---
 Ask who a home robot is for and you will hear "the family." So it does what the family shares: laundry, dishes, tidying.
 

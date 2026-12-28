@@ -1,6 +1,6 @@
 ---
 title: Metcalfe's law for home robots
-date: 2026-10-15
+date: 2026-05-11
 slug: metcalfes-law-for-home-robots
 ---
 Home robots have no network effect. The robot in your home gains nothing from the robot in mine. Fleet learning sounds like one, but it is not: a rival can buy the data and catch up. Metcalfe's law counts links between users, and today there are none.

@@ -1,6 +1,6 @@
 ---
 title: Managers vs winners
-date: 2026-08-30
+date: 2025-12-30
 ---
 For anything zero to one, a great manager will give you an amazing sense of security and almost certainly help you lose. A winner will look entropic, maybe even toxic.
 

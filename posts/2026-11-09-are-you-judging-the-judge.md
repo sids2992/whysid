@@ -1,6 +1,6 @@
 ---
 title: Are you judging the judge?
-date: 2026-12-15
+date: 2026-11-09
 ---
 Success is not a number. At any given moment, it is what one person thinks of you.
 

@@ -1,6 +1,6 @@
 ---
 title: A home robot is not an appliance
-date: 2026-09-25
+date: 2026-02-19
 ---
 Every consumer robot demo is about chores. Think about it. We have (arguably) the most powerful technology ever built, and the most exciting thing we can show it doing is folding a T-shirt.
 

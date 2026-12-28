@@ -1,6 +1,6 @@
 ---
 title: The case against feedback
-date: 2026-06-01
+date: 2025-03-02
 ---
 You walk into a board meeting with a failed product. Everyone has feedback. Here is what you should do with it: nothing. Seriously.
 

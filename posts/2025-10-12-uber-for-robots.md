@@ -1,6 +1,6 @@
 ---
 title: Uber for robots
-date: 2026-08-25
+date: 2025-10-12
 ---
 Uber was never competing with cabs. A few years back, someone walked me through sizing the Uber opportunity, and the real target was obvious: car ownership. Whatever Uber is today, that was the bet.
 

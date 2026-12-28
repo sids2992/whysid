@@ -1,6 +1,6 @@
 ---
 title: Why can't you product-manage a robot?
-date: 2026-06-25
+date: 2025-05-28
 slug: why-cant-you-product-manage-a-robot
 ---
 You cannot product-manage a robot. Great product managers are super users of their own products. A super user lives on the edges of what the product can do and imagines a future the builders cannot. That is where good roadmaps come from.

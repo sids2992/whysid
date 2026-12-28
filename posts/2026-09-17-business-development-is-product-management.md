@@ -1,6 +1,6 @@
 ---
 title: Business development is product management
-date: 2026-11-30
+date: 2026-09-17
 ---
 For deployment companies, business development is product management. Not its partner. The same job.
 
