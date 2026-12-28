@@ -1,6 +1,7 @@
 ---
-title: Business development is product management
+title: Biz dev is product management
 date: 2026-09-17
+slug: business-development-is-product-management
 ---
 For deployment companies, business development is product management. Not its partner. The same job.
 

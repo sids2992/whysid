@@ -11,5 +11,3 @@ socials:
   Email: mailto:sids999labs@gmail.com
 ---
 I like building products & teams.
-Built a team: 1M+ hours of people training robots.
-Built a product: 3M+ people trained for jobs.
