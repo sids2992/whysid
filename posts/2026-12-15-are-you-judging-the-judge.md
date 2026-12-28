@@ -1,5 +1,5 @@
 ---
-title: Success is metaperceptive
+title: Are you judging the judge?
 date: 2026-12-15
 ---
 Success is not a number. At any given moment, it is what one person thinks of you.
