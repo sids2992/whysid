@@ -1,5 +1,5 @@
 ---
-title: The hundred-day founder
+title: Non-tech, deep-tech founder
 date: 2026-12-29
 ---
 Somewhere there is a person who has wanted to build one particular machine for years and never started, because they studied the wrong thing. That used to be where the story ended.
