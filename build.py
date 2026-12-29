@@ -202,7 +202,11 @@ h1.still .dot{animation:none}
 .list a time{flex:none;width:6.6em;font-size:calc(var(--s) * .93);line-height:1.4;color:var(--mute);white-space:nowrap}
 @media(max-width:699px){.list{gap:20px}.list a{flex-direction:column;align-items:flex-start;gap:4px;padding:0;min-height:0}.list a time{width:auto;line-height:1.2}.list a span{line-height:1.3}}
 @media(min-width:700px){:root{--s:clamp(16px,.25vw + 13px,18px)}html{font-size:clamp(21px,.45vw + 15.5px,23px);line-height:1.65}body{max-width:calc(30.5em + 48px);padding:112px 24px 96px}h1{font-size:clamp(32px,1.2vw + 17px,40px)}.soc{gap:24px}.intro p+p+p{margin-top:4px}}
-.work{text-align:center}
+.work{text-align:center;position:relative;isolation:isolate;--track:#000}
+@media(prefers-color-scheme:dark){.work{--track:#fff}}
+.track{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:-1}
+.track path{fill:none;stroke:var(--track);stroke-width:5;stroke-linejoin:round}
+.work.on section+section::before{visibility:hidden}
 .work .top{margin-bottom:48px}
 .work .lede{text-wrap:balance}
 .work section{margin-top:52px}
@@ -217,7 +221,7 @@ h1.still .dot{animation:none}
 .chat .m{margin-top:1.4cqw;display:grid;grid-template-rows:1fr;flex:none;justify-items:start}
 .chat .m p{min-height:0;overflow:hidden;margin:0;font-size:3.9cqw;line-height:1.36;white-space:nowrap;background:#ececee;border-radius:3.6cqw;padding:0 3.6cqw}
 .chat .m p::before,.chat .m p::after{content:"";display:block;height:1.9cqw}
-.chat .own{justify-items:end}.chat .own p{background:#0a7cff;color:#fff}
+.chat .m p{flex-shrink:0}.chat .own{justify-items:end}.chat .own p{background:#0a7cff;color:#fff}
 .work .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;border-radius:14px;background:var(--faint);color:var(--mute);font-size:var(--s);padding:24px;margin-bottom:24px}
 .work h2{margin:0 0 6px;font-size:1.25rem;line-height:1.3;font-weight:600;font-variation-settings:"wght" 600}
 .work .say{max-width:23em;margin:0 auto 10px;text-wrap:balance}
@@ -225,7 +229,8 @@ h1.still .dot{animation:none}
 .work .facts{font-size:var(--s);line-height:1.5;color:var(--mute);text-wrap:balance}
 .work .facts span{display:block}
 @media(min-width:700px){.work .top{margin-bottom:64px}.work section{margin-top:72px}.work section+section::before{margin-bottom:72px}.work .pic{width:540px}.work .pic.tall{width:380px}}
-@media(prefers-reduced-motion:no-preference){.chat .m{animation:8s ease-out infinite}@keyframes m1{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,47%{grid-template-rows:0fr;opacity:0}50%,100%{grid-template-rows:1fr;opacity:1}}.chat .m1{animation-name:m1}@keyframes m2{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,53%{grid-template-rows:0fr;opacity:0}56%,100%{grid-template-rows:1fr;opacity:1}}.chat .m2{animation-name:m2}@keyframes m3{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,60%{grid-template-rows:0fr;opacity:0}63%,100%{grid-template-rows:1fr;opacity:1}}.chat .m3{animation-name:m3}@keyframes m4{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,69%{grid-template-rows:0fr;opacity:0}72%,100%{grid-template-rows:1fr;opacity:1}}.chat .m4{animation-name:m4}@keyframes m5{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,75%{grid-template-rows:0fr;opacity:0}78%,100%{grid-template-rows:1fr;opacity:1}}.chat .m5{animation-name:m5}@supports(animation-timeline:view()){.work section+section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes rise{from{opacity:.2;transform:translateY(20px)}}}}
+@media(prefers-reduced-motion:reduce){.chat [class*="m m"]{display:none}}
+@media(prefers-reduced-motion:no-preference){.chat [class*="m m"]{animation:7.5s ease-out infinite}@keyframes m1{0%{grid-template-rows:0fr;margin-top:0;opacity:0}3.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m1{animation-name:m1}@keyframes m2{0%,20%{grid-template-rows:0fr;margin-top:0;opacity:0}23.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m2{animation-name:m2}@keyframes m3{0%,40%{grid-template-rows:0fr;margin-top:0;opacity:0}43.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m3{animation-name:m3}@keyframes m4{0%,60%{grid-template-rows:0fr;margin-top:0;opacity:0}63.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m4{animation-name:m4}@keyframes m5{0%,80%{grid-template-rows:0fr;margin-top:0;opacity:0}83.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m5{animation-name:m5}}
 @media print{:root{--bg:#fff;--fg:#000;--mute:#555;--line:#999}body{padding:0;max-width:none;animation:none}.share,.next{display:none}.body a::after{content:" (" attr(href) ")";font-size:.8em;color:#555}.pic{max-width:60%}}
 """
 
@@ -335,6 +340,20 @@ def load_work():
     return {"intro": [l.strip() for l in meta["intro"].split("|")], "items": items}
 
 
+# The line that runs down the work page, like the one the college robot followed.
+TRACK_JS = r'''<script>(()=>{const m=document.querySelector('.work'),N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let L=0,Y=[],q=0;
+s.setAttribute('class','track');s.setAttribute('aria-hidden','true');s.append(p);m.prepend(s);m.classList.add('on');
+function box(e){let x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;while(e&&e!==m){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w,h}}
+function draw(){const W=m.clientWidth,H=m.offsetHeight,c=W/2,P=[...m.querySelectorAll('.pic,.ph')].map(box),l=[...m.querySelectorAll('.lede')].pop(),b=box(l),F=[...m.querySelectorAll('.facts')].map(box);
+s.setAttribute('width',W);s.setAttribute('height',H);let d=`M${c} ${b.y+b.h+22}V${P[0].y+20}`;
+P.slice(1).forEach((n,i)=>{const o=P[i],k=i%2?1:-1,g=Math.min(44,(W>560?44:12)),e=k<0?o.x:o.x+o.w,x=k<0?Math.min(o.x,0)-(W>560?0:12)+(W>560?-6:0):Math.max(o.x+o.w,W)+(W>560?6:12),r=Math.min(26,Math.abs(x-e)||12),y0=o.y+o.h-64,f=F[i].y+F[i].h,mid=(f+n.y)/2+4,R=26;
+d+=`M${e-k*20} ${y0}H${x-k*r}Q${x} ${y0} ${x} ${y0+r}V${mid-R}Q${x} ${mid} ${x-k*R} ${mid}H${c+k*R}Q${c} ${mid} ${c} ${mid+R}V${n.y+20}`});
+p.setAttribute('d',d);L=p.getTotalLength();if(still)return;Y=[];let top=0;for(let t=0;t<=L;t+=12){top=Math.max(top,p.getPointAtLength(t).y);Y.push(top)}p.style.strokeDasharray=L;go()}
+function go(){q=0;if(still)return;const y=innerHeight*.62-m.getBoundingClientRect().top;let a=0,b=Y.length;while(a<b){const h=a+b>>1;Y[h]<y?a=h+1:b=h}
+const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;p.style.strokeDashoffset=end?0:Math.max(0,L-a*12)}
+addEventListener('scroll',()=>{q||(q=requestAnimationFrame(go))},{passive:true});new ResizeObserver(draw).observe(m);document.fonts&&document.fonts.ready.then(draw);draw()})()</script>'''
+
+
 def render_work(site, work):
     from PIL import Image
     parts = [f'<p class="top"><a class="me" href="/">{html.escape(site["name"])}<span class="dot">.</span></a></p>']
@@ -350,7 +369,7 @@ def render_work(site, work):
             pic = f'<div class="ph"><span>Photo needed: {html.escape(w["brief"])}</span></div>'
         facts = "".join(f"<span>{inline(f.strip())}</span>" for f in w["facts"].split("|"))
         parts.append(f'<section>{pic}<h2>{html.escape(w["name"])}</h2><p class="say">{inline(w["text"])}</p><p class="facts">{facts}</p></section>')
-    body = '<main class="work">' + "\n".join(parts) + "</main>"
+    body = '<main class="work">' + "\n".join(parts) + "</main>" + TRACK_JS
     return page(site, f"Work \u00b7 {site['name']}", " ".join(work["intro"]), site["domain"] + "/work/", f"{site['domain']}/og/home.jpg", body)
 
 

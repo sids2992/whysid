@@ -2,8 +2,8 @@
 intro: Last 10 years: putting people to work. | Next 10 years: putting robots to work.
 ---
 ## Instawork Robotics
-photo: work-robotics.jpg
-brief: A man with arms outstretched, wearing cameras on his cap, chest and wrists
+photo: work-waiter.jpg
+brief: A Bengaluru waiter taking an order while wearing the Instacore rig, with cameras on his cap, chest and wrists
 facts: Head of Robotics, APAC
 
 Robots learn by watching people work. We recorded **1M+ hours** of it.
@@ -36,8 +36,8 @@ facts: Co-founder. Mentored by YC Startup School. | Seed funded by an Accel-back
 A career mentor, one chat away. Mentors from **Uber, Meta** and more.
 
 ## Sworlite
-photo: work-sworlite.jpg
-brief: The Sworlite team collecting a trophy on stage at Imagine Cup India 2015
+photo: work-sworlite-stage.jpg
+brief: The Sworlite team holding their trophy on stage at Imagine Cup India Finals 2015
 facts: Co-founder. Funded by IIT-⁠K. | 2nd at Microsoft's Imagine Cup.
 
 Social graph based people search engine.
@@ -47,4 +47,4 @@ photo: work-line-follower.jpg
 brief: A small wheeled robot covered in wires on its track, with four college teammates out of focus behind it
 facts: College robotics. | Won at IIT Delhi and IIT Kanpur.
 
-A robot that followed a black line.
+A robot that followed a line.
