@@ -25,14 +25,12 @@ Silicon Valley's tech school, rebuilt for India's **800,000+ learners**.
 ## Playment (YC W17)
 photo: work-playment.jpg
 brief: Playment's labelling tool, with cars and pedestrians boxed on a city street
-facts: Product & Growth
+facts: Product & Growth for half a million | work-from-home annotators.
 
-AI needs people to show it the world. We had **500,000+** of them.
+Your **Waymo/Tesla** was trained by us.
 
 ## Plato
-photo: work-plato.webp
-still: work-plato.jpg
-brief: Plato's bot chatting with a mentee, message by message, before passing them to a mentor
+embed: work-plato.html
 facts: Co-founder. Mentored by YC Startup School. | Seed funded by an Accel-backed incubator.
 
 A career mentor, one chat away. Mentors from **Uber, Meta** and more.
@@ -45,8 +43,8 @@ facts: Co-founder. Funded by IIT-⁠K. | 2nd at Microsoft's Imagine Cup.
 Social graph based people search engine.
 
 ## Where it started
-photo: work-robots.jpg
-brief: A handmade robot seen from above, with a wooden body, two metal arms and a striped ball for a head
+photo: work-line-follower.jpg
+brief: A small wheeled robot covered in wires on its track, with four college teammates out of focus behind it
 facts: College robotics. | Won at IIT Delhi and IIT Kanpur.
 
-Wooden body, two arms, a ball for a head.
+A robot that followed a black line.

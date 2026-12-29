@@ -209,6 +209,15 @@ h1.still .dot{animation:none}
 .work section+section::before{content:"";display:block;width:32px;height:1px;background:var(--line);margin:0 auto 52px}
 .work .pic{display:block;width:100%;height:auto;margin:0 auto 24px;border-radius:14px;background:var(--faint);object-fit:cover;filter:saturate(.9);outline:1px solid rgba(128,120,108,.18);outline-offset:-1px}
 .work .pic.tall{width:72%}
+.work .chat{container-type:inline-size;aspect-ratio:3/2;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#111;filter:none;text-align:left;font-weight:400;font-variation-settings:normal;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
+.chat .bar{flex:none;background:#0a7cff;color:#fff;padding:2.6cqw 4.5cqw;position:relative;z-index:1}
+.chat .bar b,.chat .bar i{display:block;font-style:normal;font-size:3.9cqw;line-height:1.3;font-weight:600}
+.chat .bar i{font-size:2.9cqw;font-weight:400;opacity:.85}
+.chat .log{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4.5cqw 3.4cqw}
+.chat .m{margin-top:1.4cqw;display:grid;grid-template-rows:1fr;flex:none;justify-items:start}
+.chat .m p{min-height:0;overflow:hidden;margin:0;font-size:3.9cqw;line-height:1.36;white-space:nowrap;background:#ececee;border-radius:3.6cqw;padding:0 3.6cqw}
+.chat .m p::before,.chat .m p::after{content:"";display:block;height:1.9cqw}
+.chat .own{justify-items:end}.chat .own p{background:#0a7cff;color:#fff}
 .work .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;border-radius:14px;background:var(--faint);color:var(--mute);font-size:var(--s);padding:24px;margin-bottom:24px}
 .work h2{margin:0 0 6px;font-size:1.25rem;line-height:1.3;font-weight:600;font-variation-settings:"wght" 600}
 .work .say{max-width:23em;margin:0 auto 10px;text-wrap:balance}
@@ -216,7 +225,7 @@ h1.still .dot{animation:none}
 .work .facts{font-size:var(--s);line-height:1.5;color:var(--mute);text-wrap:balance}
 .work .facts span{display:block}
 @media(min-width:700px){.work .top{margin-bottom:64px}.work section{margin-top:72px}.work section+section::before{margin-bottom:72px}.work .pic{width:540px}.work .pic.tall{width:380px}}
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.work section+section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes rise{from{opacity:.2;transform:translateY(20px)}}}}
+@media(prefers-reduced-motion:no-preference){.chat .m{animation:8s ease-out infinite}@keyframes m1{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,47%{grid-template-rows:0fr;opacity:0}50%,100%{grid-template-rows:1fr;opacity:1}}.chat .m1{animation-name:m1}@keyframes m2{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,53%{grid-template-rows:0fr;opacity:0}56%,100%{grid-template-rows:1fr;opacity:1}}.chat .m2{animation-name:m2}@keyframes m3{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,60%{grid-template-rows:0fr;opacity:0}63%,100%{grid-template-rows:1fr;opacity:1}}.chat .m3{animation-name:m3}@keyframes m4{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,69%{grid-template-rows:0fr;opacity:0}72%,100%{grid-template-rows:1fr;opacity:1}}.chat .m4{animation-name:m4}@keyframes m5{0%,41%{grid-template-rows:1fr;opacity:1}44%{grid-template-rows:1fr;opacity:0}44.1%,75%{grid-template-rows:0fr;opacity:0}78%,100%{grid-template-rows:1fr;opacity:1}}.chat .m5{animation-name:m5}@supports(animation-timeline:view()){.work section+section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes rise{from{opacity:.2;transform:translateY(20px)}}}}
 @media print{:root{--bg:#fff;--fg:#000;--mute:#555;--line:#999}body{padding:0;max-width:none;animation:none}.share,.next{display:none}.body a::after{content:" (" attr(href) ")";font-size:.8em;color:#555}.pic{max-width:60%}}
 """
 
@@ -309,7 +318,7 @@ def render_home(site, posts):
 
 
 def load_work():
-    """work.md: '## Name' sections with photo/brief/facts lines (still: for moving pictures), then text."""
+    """work.md: '## Name' sections with photo/brief/facts lines (or embed: for one drawn on the page), then text."""
     path = ROOT / "work.md"
     if not path.exists():
         return None
@@ -331,12 +340,12 @@ def render_work(site, work):
     parts = [f'<p class="top"><a class="me" href="/">{html.escape(site["name"])}<span class="dot">.</span></a></p>']
     parts.append("".join(f'<p class="lede">{inline(l)}</p>' for l in work["intro"]))
     for w in work["items"]:
-        if (ROOT / "static" / w["photo"]).exists():
+        if w.get("embed"):  # drawn on the page itself instead of a picture
+            pic = (ROOT / w["embed"]).read_text(encoding="utf-8").strip()
+        elif (ROOT / "static" / w["photo"]).exists():
             pw, ph = Image.open(ROOT / "static" / w["photo"]).size
             tall = " tall" if pw <= ph else ""
             pic = f'<img class="pic{tall}" style="aspect-ratio:{'4/5' if tall else '3/2'}" src="/{w["photo"]}" alt="{html.escape(w["brief"], quote=True)}" width="{pw}" height="{ph}" decoding="async">'
-            if w.get("still"):  # moving picture: a still for people who turn motion off
-                pic = f'<picture><source media="(prefers-reduced-motion:reduce)" srcset="/{w["still"]}">{pic}</picture>'
         else:
             pic = f'<div class="ph"><span>Photo needed: {html.escape(w["brief"])}</span></div>'
         facts = "".join(f"<span>{inline(f.strip())}</span>" for f in w["facts"].split("|"))

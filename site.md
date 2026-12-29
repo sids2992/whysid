@@ -11,4 +11,4 @@ socials:
   LinkedIn: https://www.linkedin.com/in/siddharthsrivastav/
   Email: mailto:sids999labs@gmail.com
 ---
-Notes on robots, products and people.
+Notes on Robots and People.
