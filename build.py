@@ -202,6 +202,21 @@ h1.still .dot{animation:none}
 .list a time{flex:none;width:6.6em;font-size:calc(var(--s) * .93);line-height:1.4;color:var(--mute);white-space:nowrap}
 @media(max-width:699px){.list{gap:20px}.list a{flex-direction:column;align-items:flex-start;gap:4px;padding:0;min-height:0}.list a time{width:auto;line-height:1.2}.list a span{line-height:1.3}}
 @media(min-width:700px){:root{--s:clamp(16px,.25vw + 13px,18px)}html{font-size:clamp(21px,.45vw + 15.5px,23px);line-height:1.65}body{max-width:calc(30.5em + 48px);padding:112px 24px 96px}h1{font-size:clamp(32px,1.2vw + 17px,40px)}.soc{gap:24px}.intro p+p+p{margin-top:4px}}
+.work{text-align:center}
+.work .top{margin-bottom:48px}
+.work .lede{text-wrap:balance}
+.work section{margin-top:52px}
+.work section+section::before{content:"";display:block;width:32px;height:1px;background:var(--line);margin:0 auto 52px}
+.work .pic{display:block;width:100%;height:auto;margin:0 auto 24px;border-radius:14px;background:var(--faint);object-fit:cover;filter:saturate(.9);outline:1px solid rgba(128,120,108,.18);outline-offset:-1px}
+.work .pic.tall{width:72%}
+.work .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;border-radius:14px;background:var(--faint);color:var(--mute);font-size:var(--s);padding:24px;margin-bottom:24px}
+.work h2{margin:0 0 6px;font-size:1.25rem;line-height:1.3;font-weight:600;font-variation-settings:"wght" 600}
+.work .say{max-width:23em;margin:0 auto 10px;text-wrap:balance}
+.work .say strong{font-weight:600;font-variation-settings:"wght" 600}
+.work .facts{font-size:var(--s);line-height:1.5;color:var(--mute);text-wrap:balance}
+.work .facts span{display:block}
+@media(min-width:700px){.work .top{margin-bottom:64px}.work section{margin-top:72px}.work section+section::before{margin-bottom:72px}.work .pic{width:540px}.work .pic.tall{width:380px}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.work section+section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes rise{from{opacity:.2;transform:translateY(20px)}}}}
 @media print{:root{--bg:#fff;--fg:#000;--mute:#555;--line:#999}body{padding:0;max-width:none;animation:none}.share,.next{display:none}.body a::after{content:" (" attr(href) ")";font-size:.8em;color:#555}.pic{max-width:60%}}
 """
 
@@ -291,6 +306,43 @@ def render_home(site, posts):
     parts.append(f'<div class="list">{rows}</div>')
     desc = " ".join(site["intro_lines"])
     return page(site, site["name"], desc, site["domain"] + "/", f"{site['domain']}/og/home.jpg", "\n".join(parts))
+
+
+def load_work():
+    """work.md: '## Name' sections with photo/brief/facts lines (still: for moving pictures), then text."""
+    path = ROOT / "work.md"
+    if not path.exists():
+        return None
+    meta, body = read_front_matter(path.read_text(encoding="utf-8"))
+    items = []
+    for block in re.split(r"^## ", body, flags=re.M)[1:]:
+        head, _, text = block.strip().partition("\n\n")
+        lines = head.splitlines()
+        item = {"name": lines[0].strip(), "text": text.strip()}
+        for l in lines[1:]:
+            k, _, v = l.partition(":")
+            item[k.strip()] = v.strip()
+        items.append(item)
+    return {"intro": [l.strip() for l in meta["intro"].split("|")], "items": items}
+
+
+def render_work(site, work):
+    from PIL import Image
+    parts = [f'<p class="top"><a class="me" href="/">{html.escape(site["name"])}<span class="dot">.</span></a></p>']
+    parts.append("".join(f'<p class="lede">{inline(l)}</p>' for l in work["intro"]))
+    for w in work["items"]:
+        if (ROOT / "static" / w["photo"]).exists():
+            pw, ph = Image.open(ROOT / "static" / w["photo"]).size
+            tall = " tall" if pw <= ph else ""
+            pic = f'<img class="pic{tall}" style="aspect-ratio:{'4/5' if tall else '3/2'}" src="/{w["photo"]}" alt="{html.escape(w["brief"], quote=True)}" width="{pw}" height="{ph}" decoding="async">'
+            if w.get("still"):  # moving picture: a still for people who turn motion off
+                pic = f'<picture><source media="(prefers-reduced-motion:reduce)" srcset="/{w["still"]}">{pic}</picture>'
+        else:
+            pic = f'<div class="ph"><span>Photo needed: {html.escape(w["brief"])}</span></div>'
+        facts = "".join(f"<span>{inline(f.strip())}</span>" for f in w["facts"].split("|"))
+        parts.append(f'<section>{pic}<h2>{html.escape(w["name"])}</h2><p class="say">{inline(w["text"])}</p><p class="facts">{facts}</p></section>')
+    body = '<main class="work">' + "\n".join(parts) + "</main>"
+    return page(site, f"Work \u00b7 {site['name']}", " ".join(work["intro"]), site["domain"] + "/work/", f"{site['domain']}/og/home.jpg", body)
 
 
 def render_404(site):
@@ -456,6 +508,10 @@ def main():
         shutil.copy(f, OUT / f.name)
 
     (OUT / "index.html").write_text(render_home(site, posts), encoding="utf-8")
+    work = load_work()
+    if work:
+        (OUT / "work").mkdir()
+        (OUT / "work" / "index.html").write_text(render_work(site, work), encoding="utf-8")
     (OUT / "404.html").write_text(render_404(site), encoding="utf-8")
     (OUT / "feed.xml").write_text(render_feed(site, posts), encoding="utf-8")
     (OUT / "_headers").write_text("/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/og/*\n  Cache-Control: public, max-age=86400\n", encoding="utf-8")

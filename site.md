@@ -6,8 +6,9 @@ email: sids999labs@gmail.com
 goatcounter: whysid
 dot_blink: yes
 socials:
+  Work: /work/
   X: https://x.com/sidvent
   LinkedIn: https://www.linkedin.com/in/siddharthsrivastav/
   Email: mailto:sids999labs@gmail.com
 ---
-I like building products & teams.
+Notes on robots, products and people.

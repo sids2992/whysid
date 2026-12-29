@@ -1,0 +1,52 @@
+---
+intro: Last 10 years: putting people to work. | Next 10 years: putting robots to work.
+---
+## Instawork Robotics
+photo: work-robotics.jpg
+brief: A man with arms outstretched, wearing cameras on his cap, chest and wrists
+facts: Head of Robotics, APAC
+
+Robots learn by watching people work. We recorded **1M+ hours** of it.
+
+## Able Jobs (YC W20)
+photo: work-able.jpg
+brief: Able Jobs' three co-founders at the Golden Gate Bridge during Y Combinator
+facts: Co-founder. $2.3M raised. | Forbes 30 Under 30. Acquired by Instawork.
+
+India's largest placement platform. **3M+ people** trained.
+
+## Udacity
+photo: work-udacity.jpg
+brief: Siddharth with Sebastian Thrun, co-founder of Udacity
+facts: Product. With Sebastian Thrun, who started | Udacity and Google's self-driving car.
+
+Silicon Valley's tech school, rebuilt for India's **800,000+ learners**.
+
+## Playment (YC W17)
+photo: work-playment.jpg
+brief: Playment's labelling tool, with cars and pedestrians boxed on a city street
+facts: Product & Growth
+
+AI needs people to show it the world. We had **500,000+** of them.
+
+## Plato
+photo: work-plato.webp
+still: work-plato.jpg
+brief: Plato's bot chatting with a mentee, message by message, before passing them to a mentor
+facts: Co-founder. Mentored by YC Startup School. | Seed funded by an Accel-backed incubator.
+
+A career mentor, one chat away. Mentors from **Uber, Meta** and more.
+
+## Sworlite
+photo: work-sworlite.jpg
+brief: The Sworlite team collecting a trophy on stage at Imagine Cup India 2015
+facts: Co-founder. Funded by IIT-⁠K. | 2nd at Microsoft's Imagine Cup.
+
+Social graph based people search engine.
+
+## Where it started
+photo: work-robots.jpg
+brief: A handmade robot seen from above, with a wooden body, two metal arms and a striped ball for a head
+facts: College robotics. | Won at IIT Delhi and IIT Kanpur.
+
+Wooden body, two arms, a ball for a head.
