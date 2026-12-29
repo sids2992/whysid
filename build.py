@@ -205,7 +205,9 @@ h1.still .dot{animation:none}
 .work{text-align:center;position:relative;isolation:isolate;--track:#000}
 @media(prefers-color-scheme:dark){.work{--track:#fff}}
 .track{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:-1}
-.track path{fill:none;stroke:var(--track);stroke-width:5;stroke-linejoin:round}
+.track path{fill:none;stroke:var(--track);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.track .tip{transition:opacity .25s}.track .tip.off{opacity:0}
+.work.on section:first-of-type{margin-top:104px}
 .work.on section+section::before{visibility:hidden}
 .work .top{margin-bottom:48px}
 .work .lede{text-wrap:balance}
@@ -230,7 +232,7 @@ h1.still .dot{animation:none}
 .work .facts span{display:block}
 @media(min-width:700px){.work .top{margin-bottom:64px}.work section{margin-top:72px}.work section+section::before{margin-bottom:72px}.work .pic{width:540px}.work .pic.tall{width:380px}}
 @media(prefers-reduced-motion:reduce){.chat [class*="m m"]{display:none}}
-@media(prefers-reduced-motion:no-preference){.chat [class*="m m"]{animation:7.5s ease-out infinite}@keyframes m1{0%{grid-template-rows:0fr;margin-top:0;opacity:0}3.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m1{animation-name:m1}@keyframes m2{0%,20%{grid-template-rows:0fr;margin-top:0;opacity:0}23.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m2{animation-name:m2}@keyframes m3{0%,40%{grid-template-rows:0fr;margin-top:0;opacity:0}43.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m3{animation-name:m3}@keyframes m4{0%,60%{grid-template-rows:0fr;margin-top:0;opacity:0}63.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m4{animation-name:m4}@keyframes m5{0%,80%{grid-template-rows:0fr;margin-top:0;opacity:0}83.6%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m5{animation-name:m5}}
+@media(prefers-reduced-motion:no-preference){.chat [class*="m m"]{animation:15s ease-out infinite}@keyframes m1{0%{grid-template-rows:0fr;margin-top:0;opacity:0}1.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m1{animation-name:m1}@keyframes m2{0%,10%{grid-template-rows:0fr;margin-top:0;opacity:0}11.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m2{animation-name:m2}@keyframes m3{0%,20%{grid-template-rows:0fr;margin-top:0;opacity:0}21.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m3{animation-name:m3}@keyframes m4{0%,30%{grid-template-rows:0fr;margin-top:0;opacity:0}31.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m4{animation-name:m4}@keyframes m5{0%,40%{grid-template-rows:0fr;margin-top:0;opacity:0}41.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m5{animation-name:m5}@keyframes m6{0%,50%{grid-template-rows:0fr;margin-top:0;opacity:0}51.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m6{animation-name:m6}@keyframes m7{0%,60%{grid-template-rows:0fr;margin-top:0;opacity:0}61.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m7{animation-name:m7}@keyframes m8{0%,70%{grid-template-rows:0fr;margin-top:0;opacity:0}71.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m8{animation-name:m8}@keyframes m9{0%,80%{grid-template-rows:0fr;margin-top:0;opacity:0}81.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m9{animation-name:m9}@keyframes m10{0%,90%{grid-template-rows:0fr;margin-top:0;opacity:0}91.8%,100%{grid-template-rows:1fr;margin-top:1.4cqw;opacity:1}}.chat .m10{animation-name:m10}@keyframes blink{50%{opacity:.15}}.track .tip.go{animation:blink 1.1s ease-in-out infinite}}
 @media print{:root{--bg:#fff;--fg:#000;--mute:#555;--line:#999}body{padding:0;max-width:none;animation:none}.share,.next{display:none}.body a::after{content:" (" attr(href) ")";font-size:.8em;color:#555}.pic{max-width:60%}}
 """
 
@@ -341,17 +343,25 @@ def load_work():
 
 
 # The line that runs down the work page, like the one the college robot followed.
-TRACK_JS = r'''<script>(()=>{const m=document.querySelector('.work'),N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let L=0,Y=[],q=0;
-s.setAttribute('class','track');s.setAttribute('aria-hidden','true');s.append(p);m.prepend(s);m.classList.add('on');
+TRACK_JS = r'''<script>(()=>{const m=document.querySelector('.work'),N='http://www.w3.org/2000/svg',E=n=>document.createElementNS(N,n),s=E('svg'),p=E('path'),t=E('path'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,S=8;let L=0,Y=[],q=0,at=0,from=0;
+s.setAttribute('class','track');s.setAttribute('aria-hidden','true');t.setAttribute('class','tip go');t.setAttribute('d','M-8.5 -5L0 4L8.5 -5');s.append(p);if(!still)s.append(t);m.prepend(s);m.classList.add('on');
 function box(e){let x=0,y=0,w=e.offsetWidth,h=e.offsetHeight;while(e&&e!==m){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w,h}}
-function draw(){const W=m.clientWidth,H=m.offsetHeight,c=W/2,P=[...m.querySelectorAll('.pic,.ph')].map(box),l=[...m.querySelectorAll('.lede')].pop(),b=box(l),F=[...m.querySelectorAll('.facts')].map(box);
-s.setAttribute('width',W);s.setAttribute('height',H);let d=`M${c} ${b.y+b.h+22}V${P[0].y+20}`;
-P.slice(1).forEach((n,i)=>{const o=P[i],k=i%2?1:-1,g=Math.min(44,(W>560?44:12)),e=k<0?o.x:o.x+o.w,x=k<0?Math.min(o.x,0)-(W>560?0:12)+(W>560?-6:0):Math.max(o.x+o.w,W)+(W>560?6:12),r=Math.min(26,Math.abs(x-e)||12),y0=o.y+o.h-64,f=F[i].y+F[i].h,mid=(f+n.y)/2+4,R=26;
-d+=`M${e-k*20} ${y0}H${x-k*r}Q${x} ${y0} ${x} ${y0+r}V${mid-R}Q${x} ${mid} ${x-k*R} ${mid}H${c+k*R}Q${c} ${mid} ${c} ${mid+R}V${n.y+20}`});
-p.setAttribute('d',d);L=p.getTotalLength();if(still)return;Y=[];let top=0;for(let t=0;t<=L;t+=12){top=Math.max(top,p.getPointAtLength(t).y);Y.push(top)}p.style.strokeDasharray=L;go()}
-function go(){q=0;if(still)return;const y=innerHeight*.62-m.getBoundingClientRect().top;let a=0,b=Y.length;while(a<b){const h=a+b>>1;Y[h]<y?a=h+1:b=h}
-const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;p.style.strokeDashoffset=end?0:Math.max(0,L-a*12)}
-addEventListener('scroll',()=>{q||(q=requestAnimationFrame(go))},{passive:true});new ResizeObserver(draw).observe(m);document.fonts&&document.fonts.ready.then(draw);draw()})()</script>'''
+// One unbroken path: down the left of one stint, across the gap, down the right of the next.
+function draw(){const W=m.clientWidth,H=m.offsetHeight,c=W/2,P=[...m.querySelectorAll('.pic,.ph')].map(box),b=box([...m.querySelectorAll('.lede')].pop()),F=[...m.querySelectorAll('.facts')].map(box),o=W>560?Math.max(-6,Math.min(...P.map(a=>a.x))-60):-12,R=24;
+s.setAttribute('width',W);s.setAttribute('height',H);let x=c,d=`M${c} ${from=b.y+b.h+20}`;
+P.forEach((n,i)=>{const last=i==P.length-1,to=last?c:i%2?W-o:o,k=to>x?1:-1,mid=i?(F[i-1].y+F[i-1].h+n.y)/2+2:n.y-34;
+d+=`V${mid-R}Q${x} ${mid} ${x+k*R} ${mid}H${to-k*R}Q${to} ${mid} ${to} ${mid+R}`;x=to;if(last)d+=`V${n.y+16}`});
+p.setAttribute('d',d);L=p.getTotalLength();if(still)return;
+// how far down the page each step of the line is, averaged so the tip glides through the bends
+const y=[];for(let l=0;l<=L;l+=S)y.push(p.getPointAtLength(l).y);const w=22;Y=y.map((_,i)=>{let a=0,k=0;for(let j=Math.max(0,i-w);j<=Math.min(y.length-1,i+w);j++){a+=y[j];k++}return a/k});
+p.style.strokeDasharray=L+' '+(L+99);kick()}
+function goal(){const top=m.getBoundingClientRect().top+scrollY,max=document.documentElement.scrollHeight-innerHeight,v=innerHeight*.58,u=Math.min(1,scrollY/420),first=top+from+16,y=scrollY+first+(Math.max(v,first)-first)*u-top;
+if(max-scrollY<4)return L;let a=0,b=Y.length-1;while(a<b){const h=a+b>>1;Y[h]<y?a=h+1:b=h}const f=a?(y-Y[a-1])/((Y[a]-Y[a-1])||1):0;let g=Math.max(16,(a-1+Math.min(1,Math.max(0,f)))*S);
+const z=Math.max(0,1-(max-scrollY)/260);return Math.min(L,g+(L-g)*z*z)}
+function step(){q=0;const g=goal(),e=g-at;at=Math.abs(e)<.5?g:at+e*.16;p.style.strokeDashoffset=L-at;const a=p.getPointAtLength(Math.max(0,at-7)),b=p.getPointAtLength(at);t.setAttribute('transform',`translate(${b.x} ${b.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*57.2958-90})`);
+t.classList.toggle('off',at>L-24);if(at!==g)kick()}
+function kick(){q||(q=requestAnimationFrame(step))}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);new ResizeObserver(draw).observe(m);document.fonts&&document.fonts.ready.then(draw);draw()})()</script>'''
 
 
 def render_work(site, work):
