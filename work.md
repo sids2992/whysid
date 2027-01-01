@@ -3,7 +3,7 @@ intro: Last 10 years: putting people to work. | Next 10 years: putting robots to
 ---
 ## Honey Robotics
 embed: work-honey.html
-facts: Co-founder & CEO | [honey-robotics.com](https://honey-robotics.com)
+facts: Co-founder & CEO
 
 It just opened its eyes.
 
