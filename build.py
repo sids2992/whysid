@@ -241,6 +241,22 @@ h1.still .dot{animation:none}
 COPY_JS = """<span class="sr" aria-live="polite"></span>
 <script>document.querySelectorAll('a[data-copy]').forEach(function(a){a.addEventListener('click',function(e){if(!navigator.clipboard)return;e.preventDefault();var t=a.textContent;navigator.clipboard.writeText(a.dataset.copy).then(function(){a.textContent='Copied';a.classList.add('ok');document.querySelector('.sr').textContent='Email address copied';setTimeout(function(){a.textContent=t;a.classList.remove('ok')},1600)},function(){location.href=a.href})})})</script>"""
 
+# X's share link can carry words and a link but never a picture. So phones hand the picture and
+# link to the share sheet, and computers copy the picture, then open X for it to be pasted.
+# Anything that fails falls back to the plain link.
+SHARE_JS = r"""<script>(function(){var a=document.querySelector('.share a'),name=a.textContent,file,done;
+function load(){return file||(file=fetch(a.dataset.image).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new File([b],a.dataset.image.split('/').pop(),{type:'image/png'})}).catch(function(e){file=null;throw e}))}
+function open(){var w=window.open(a.href,'_blank');if(w)w.opener=null;return w}
+function plain(){if(!open())location.href=a.href}
+function say(t){a.textContent=t}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();load().catch(function(){})}},{rootMargin:'200px'}).observe(a);
+a.addEventListener('click',function(e){if(done||e.metaKey||e.ctrlKey||e.shiftKey)return;
+if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.share){e.preventDefault();
+load().then(function(f){var d={files:[f],text:a.dataset.text};if(!navigator.canShare(d))throw 0;return navigator.share(d)}).catch(function(x){if(!x||x.name!=='AbortError')plain()});return}
+if(!navigator.clipboard||!window.ClipboardItem)return;e.preventDefault();
+load().then(function(f){return navigator.clipboard.write([new ClipboardItem({'image/png':f})])}).then(function(){say('Image copied. Paste it into your post');
+setTimeout(function(){if(open())setTimeout(function(){say(name)},6000);else{done=true;say('Image copied. Open X and paste it')}},1400)},plain)})})()</script>"""
+
 ANALYTICS = """<script>window.goatcounter={no_onload:false,allow_local:false,path:function(p){var r=goatcounter.get_query('r');return location.pathname+(r?'?r='+encodeURIComponent(r):'')}}</script>
 <script data-goatcounter="https://{code}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>"""
 
@@ -296,11 +312,12 @@ def render_post(site, post, following):
     paras = list(post["paras_html"])
     parts.append('<div class="body">' + "".join(f"<p>{p}</p>" for p in paras) + "</div>")
     share = "https://x.com/intent/post?text=" + quote(post["title"]) + "&url=" + quote(url, safe="") + "&via=sidvent"
-    parts.append(f'<p class="share"><a href="{share}" target="_blank" rel="noopener">Share on X</a></p>')
+    text = html.escape(f"{html.unescape(post['title'])} {url} via @sidvent", quote=True)
+    parts.append(f'<p class="share" aria-live="polite"><a href="{html.escape(share, quote=True)}" target="_blank" rel="noopener" data-image="/og/{post["slug"]}-square.png" data-text="{text}">Share on X</a></p>')
     if following:
         parts.append(f'<p class="next"><span>Read next</span><a href="/{following["slug"]}/">{html.escape(following["title"])}</a></p>')
     desc = post["first"] or post["title"]
-    return page(site, post["title"], desc, url, f"{site['domain']}/og/{post['slug']}.jpg", "\n".join(parts))
+    return page(site, post["title"], desc, url, f"{site['domain']}/og/{post['slug']}.jpg", "\n".join(parts) + SHARE_JS)
 
 
 def render_home(site, posts):
@@ -408,21 +425,20 @@ def render_feed(site, posts):
 
 # ---------------------------------------------------------------- images
 
-def _card_font():
+_TTF = {}
+
+
+def _card_font(name="whysid-sans"):
     """Variable TTF for Pillow, converted once from the site's woff2."""
-    global _CARD_TTF
-    try:
-        return _CARD_TTF
-    except NameError:
-        pass
-    from fontTools.ttLib import TTFont
-    import tempfile
-    f = TTFont(FONTS / "whysid-sans.woff2")
-    f.flavor = None
-    path = Path(tempfile.gettempdir()) / "whysid-sans.ttf"
-    f.save(path)
-    _CARD_TTF = str(path)
-    return _CARD_TTF
+    if name not in _TTF:
+        from fontTools.ttLib import TTFont
+        import tempfile
+        f = TTFont(FONTS / f"{name}.woff2")
+        f.flavor = None
+        path = Path(tempfile.gettempdir()) / f"{name}.ttf"
+        f.save(path)
+        _TTF[name] = str(path)
+    return _TTF[name]
 
 
 def card(site, post, out_path):
@@ -522,6 +538,139 @@ def card(site, post, out_path):
     img.save(out_path, "JPEG", quality=88, optimize=True)
 
 
+def square(site, post, out_path):
+    """The post page as a square picture, for sharing next to the link."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    S, M = 1200, 88
+    W = S - 2 * M
+    bg, fg, mute, line_c, accent = "#f7f5f0", "#1c1b19", "#6b6761", "#cbc6bd", "#b8401f"
+    img = Image.new("RGB", (S, S), bg)
+    d = ImageDraw.Draw(img)
+
+    def font(size, weight, name="whysid-sans"):
+        f = ImageFont.truetype(_card_font(name), size)
+        if weight:  # the mono has a single weight
+            f.set_variation_by_axes([weight])
+        return f
+
+    def words(para):
+        """[[(text, bold, link), ...], ...]: one list of styled pieces per word."""
+        out, bold, link, glue = [], False, False, False
+        for tok in re.split(r"(<[^>]+>)", para):
+            if tok.startswith("<"):
+                if "strong" in tok:
+                    bold = tok[1] != "/"
+                elif tok[:2] == "<a" or tok == "</a>":
+                    link = tok[1] != "/"
+                continue
+            for bit in re.findall(r"\s+|\S+", html.unescape(tok)):
+                if bit.isspace():
+                    glue = False
+                elif glue:
+                    out[-1].append((bit, bold, link))
+                else:
+                    out.append([(bit, bold, link)])
+                    glue = True
+        return out
+
+    def layout(size):
+        reg, bold = font(size, 380), font(size, 600)
+        space = d.textlength(" ", font=reg)
+        paras = []
+        for para in post["paras_html"]:
+            lines, x = [[]], 0
+            for w in words(para):
+                ww = sum(d.textlength(t, font=bold if b else reg) for t, b, _ in w)
+                if lines[-1] and x + ww > W:
+                    lines.append([])
+                    x = 0
+                lines[-1].append((x, w))
+                x += ww + space
+            paras.append(lines)
+        rows = sum(len(p) for p in paras)
+        return paras, rows * size * 1.5 + (len(paras) - 1) * size * 0.8, reg, bold, space
+
+    def title_lines(f):
+        lines, cur = [], ""
+        for w in post["title"].split():
+            t = (cur + " " + w).strip()
+            if cur and d.textlength(t, font=f) > W:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = t
+        return lines + [cur]
+
+    # his name, as at the top of the page, with the address opposite
+    f = font(30, 600)
+    base = M + 24
+    d.text((M, base), site["name"], font=f, fill=fg, anchor="ls")
+    d.text((M + d.textlength(site["name"], font=f), base), ".", font=f, fill=accent, anchor="ls")
+    d.text((S - M, base), site["domain"].split("//")[-1], font=font(28, 380), fill=mute, anchor="rs")
+
+    ft = font(54, 600)
+    titles = title_lines(ft)
+    head = 28 + 20 + len(titles) * 54 * 1.2 + 32
+    room = S - M - (base + 64) - head
+
+    # the largest text that fits; a picture gets at least 45% of the room
+    text_room = room * 0.5 if post["picture"] else room
+    for size in range(42, 27, -1):
+        paras, tall, reg, bold, space = layout(size)
+        if tall <= text_room:
+            break
+
+    y = base + 64
+    if post["picture"]:
+        pic = Image.open(post["picture"]).convert("RGB")
+        pw, ph = W, int(room - min(tall, text_room) - 40)
+        k = max(pw / pic.width, ph / pic.height)
+        pic = pic.resize((round(pic.width * k), round(pic.height * k)), Image.LANCZOS)
+        left, top = (pic.width - pw) // 2, (pic.height - ph) // 2
+        img.paste(pic.crop((left, top, left + pw, top + ph)), (M, int(y)))
+        y += ph + 40
+
+    x, fm = M, font(26, None, "whysid-mono")
+    for part in f"{post['date']:%d %b %y}".split():
+        d.text((x, y), part, font=fm, fill=mute, anchor="lt")
+        x += d.textlength(part, font=fm) + 9
+    y += 28 + 20
+    for t in titles:
+        d.text((M, y + 54), t, font=ft, fill=fg, anchor="ls")
+        y += 54 * 1.2
+    y += 32
+
+    end = S - M
+    for lines in paras:
+        for i, line in enumerate(lines):
+            by = y + size * 1.05
+            last = y + size * 1.5 * 2 > end + size * 0.5 and not (lines is paras[-1] and i == len(lines) - 1)
+            for lx, w in line:
+                cx = M + lx
+                for t, b, link in w:
+                    f = bold if b else reg
+                    n = d.textlength(t, font=f)
+                    if link:
+                        gap = 0 if w is line[-1][1] else space
+                        d.line((cx, by + 9, cx + n + gap, by + 9), fill=line_c, width=3)
+                    d.text((cx, by), t, font=f, fill=fg, anchor="ls")
+                    cx += n
+            y += size * 1.5
+            if last:  # a post too long for the square stops here; the link has the rest
+                d.text((cx, by), " \u2026", font=reg, fill=fg, anchor="ls")
+                break
+        else:
+            y += size * 0.8
+            continue
+        break
+
+    if not post["picture"]:
+        # a smaller file; "max coverage" keeps the small red dot, which the default method turns grey
+        img = img.quantize(128, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE)
+    img.save(out_path, "PNG", optimize=True)
+
+
 def picture(post, out_path):
     from PIL import Image
 
@@ -566,6 +715,7 @@ def main():
         if p["picture"]:
             picture(p, d / "picture.jpg")
         card(site, p, OUT / "og" / f"{p['slug']}.jpg")
+        square(site, p, OUT / "og" / f"{p['slug']}-square.png")
         size = sum(f.stat().st_size for f in d.iterdir()) + (OUT / "fonts" / "a.woff2").stat().st_size
         flag = "  (over 300 KB)" if size > 300_000 else ""
         print(f"/{p['slug']}/  {p['words']} words  {size // 1024} KB{flag}")
