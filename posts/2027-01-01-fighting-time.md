@@ -2,10 +2,10 @@
 title: Fighting Time
 date: 2027-01-01
 ---
-Time never throws a punch. It just waits for you to get tired.
+When time is not with you, anxiety looks like hard work.
 
-That is how it beats founders. Months pass with no cheque, no sign. Then one evening you call something you never wanted to build good enough. The knockout feels like being reasonable.
+You refresh the dashboard all day. Another builder launches and your plan changes by evening. You start chasing whatever moves this week: signups, followers, one more feature. Soon you have convinced yourself that you have built something great, that customers love it.
 
-So pick one number you control, the one your outcome cannot happen without. Customers met, say. Then chase it like a world-class athlete. Not ten. Not a hundred. A thousand.
+Every great product is built on a contrarian truth: something incredibly hard that, if done right, changes everything. Finding the right input for it has no substitute. The result may take time, and that is just fine.
 
-Across [2,887 physicists](https://barabasi.com/media/pub_imports/files/825.pdf), the biggest paper of a career was as likely to be the last as the first. Nobody can tell you which one lands. So do so much that the world cannot ignore you. Then watch time get tired.
+Then do an enormous amount of it, with utmost honesty, until the world cannot ignore you. Building is an act of devotion. The right work always triumphs over time.
